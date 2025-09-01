@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Custom global styles */
+/* index.css */
+
+/* Apply black background and white text to the entire page */
+body {
+  background-color: black;
+  color: white;
+  margin: 0;
+  font-family: sans-serif;
+}
+
+/* Optional: make all sections span full width */
+html, #root {
+  min-height: 100%;
+  width: 100%;
+}
+
+/* Optional: links and buttons styling */
+a {
+  color: #00ffff; /* bright color for visibility on black */
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
