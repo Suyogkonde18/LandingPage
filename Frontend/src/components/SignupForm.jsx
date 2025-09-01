@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios"; // Make sure axios is installed: npm install axios
+import axios from "axios";
 
 const SignupForm = () => {
   const [formData, setFormData] = useState({
@@ -22,10 +22,11 @@ const SignupForm = () => {
     setMessage("");
 
     try {
-      // Replace this URL with your backend endpoint
-      const response = await axios.post("http://localhost:5000/api/users", formData);
+      const response = await axios.post(
+        "http://localhost:5000/api/users",
+        formData
+      );
 
-      // Handle success response
       setMessage(response.data.message || "🎉 Thank you for signing up!");
       setFormData({
         name: "",
@@ -47,17 +48,17 @@ const SignupForm = () => {
       id="signup"
       className="py-20 px-6 md:px-12 flex flex-col items-center justify-center min-h-screen"
       style={{
-        background: "linear-gradient(135deg, #011423, #0f3460, #16213e)",
-        color: "#fff",
+        background: "#000000",
+        color: "#ffffff", // White text
       }}
     >
-      <h2 className="text-5xl md:text-6xl font-extrabold mb-10 text-center text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-400 to-purple-600 animate-fadeInUp">
+      <h2 className="text-5xl md:text-6xl font-extrabold mb-10 text-center animate-fadeInUp text-white">
         Join Us Now
       </h2>
 
       <form
         onSubmit={handleSubmit}
-        className="max-w-lg w-full bg-white bg-opacity-10 backdrop-blur-md p-10 rounded-3xl shadow-2xl space-y-6 animate-scaleUp"
+        className="max-w-lg w-full p-10 rounded-3xl shadow-2xl space-y-6 animate-scaleUp text-white border border-gray-500"
       >
         {[
           { name: "name", type: "text", placeholder: "Enter Full Name" },
@@ -73,10 +74,10 @@ const SignupForm = () => {
             value={formData[field.name]}
             onChange={handleChange}
             placeholder={field.placeholder}
-            className="w-full border-2 border-gray-300 p-4 rounded-xl text-lg font-bold text-gray-900 placeholder-gray-700 focus:outline-none focus:ring-4 focus:ring-pink-400 focus:border-transparent transition duration-300 animate-fadeInUp"
+            className="w-full border-2 border-gray-400 p-4 rounded-xl text-lg font-bold text-white placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-pink-400 transition duration-300 animate-fadeInUp"
             style={{
               animationDelay: `${index * 0.2 + 0.4}s`,
-              backgroundColor: "rgba(255, 255, 255, 0.85)",
+              backgroundColor: "transparent", // Transparent background
             }}
             required
           />
@@ -94,7 +95,7 @@ const SignupForm = () => {
       </form>
 
       {message && (
-        <p className="mt-6 text-center text-lg font-semibold text-yellow-400 animate-fadeInUp">
+        <p className="mt-6 text-center text-lg font-semibold text-white animate-fadeInUp">
           {message}
         </p>
       )}

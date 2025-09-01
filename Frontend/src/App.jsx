@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import Header from "./components/Header";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+import Header from "./components/Header";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import Footer from "./components/Footer";
 import Reviews from "./components/Reviews";
@@ -8,25 +9,37 @@ import Features from "./components/Features";
 import SignupForm from "./components/SignupForm";
 import Countdown from "./components/CountDown";
 import Hero from "./components/Hero";
+import FAQ from "./components/FAQ";
 
 function App() {
-  const [showPrivacy, setShowPrivacy] = useState(false);
-
   return (
-    <div className="font-sans">
-      <>
+    <Router>
+      <div className="font-sans">
         <Header />
-        <Hero />
-        <Features />
-        <Countdown />
-        <SignupForm />
-        <Reviews />
 
-        <PrivacyPolicy />
+        <Routes>
+          {/* Home Page */}
+          <Route
+            path="/"
+            element={
+              <>
+                <Hero />
+                <Features />
+                <Countdown />
+                <SignupForm />
+                <FAQ />
+                <Reviews />
+              </>
+            }
+          />
 
-        <Footer setShowPrivacy={setShowPrivacy} />
-      </>
-    </div>
+          {/* Privacy Policy Page */}
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        </Routes>
+
+        <Footer />
+      </div>
+    </Router>
   );
 }
 

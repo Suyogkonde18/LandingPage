@@ -1,46 +1,66 @@
 // Reviews.jsx
 import React from "react";
+import { motion } from "framer-motion";
 
 const Reviews = () => {
   const reviews = [
-    { name: "Alice Johnson", comment: "AdsVyapar helped me start earning online within days! Highly recommend.", rating: 5 },
-    { name: "Bob Smith", comment: "The platform is secure, easy to use, and extremely reliable.", rating: 4 },
-    { name: "Charlie Brown", comment: "Amazing support and smooth interface. It really helped me grow my business.", rating: 5 },
-    { name: "Diana Prince", comment: "User-friendly and fast! I can manage everything without hassle.", rating: 4 },
-    { name: "Ethan Hunt", comment: "The results are real. I am impressed by how quickly I saw progress.", rating: 5 },
-    { name: "Fiona Gallagher", comment: "Highly customizable and intuitive. Exactly what I needed.", rating: 4 },
+    { 
+      name: "Suyog Konde", 
+      comment: "This platform made starting my online business super easy. The strategies really work!", 
+      rating: 5 
+    },
+    { 
+      name: "Om Saste", 
+      comment: "Perfect for entrepreneurs! I learned how to grow my online presence quickly and effectively.", 
+      rating: 5 
+    },
+    { 
+      name: "Shubham Bhade", 
+      comment: "A must-have for anyone starting an online business. Clear guidance and top support.", 
+      rating: 4 
+    },
+    { 
+      name: "Prakash Arya", 
+      comment: "Thanks to this platform, I scaled my online store and increased my sales in no time.", 
+      rating: 5 
+    },
   ];
 
   return (
     <section
-  id="reviews"
-  className="py-24 px-6 md:px-12 flex flex-col items-center pt-36" // <-- increase top padding
-  style={{ backgroundColor: "#0A1A2F", minHeight: "100vh" }}
->
-
+      id="reviews"
+      className="py-24 px-6 md:px-12 flex flex-col items-center pt-36"
+      style={{ backgroundColor: "#000000", minHeight: "100vh" }}
+    >
       {/* Heading */}
-      <h2 className="text-4xl md:text-6xl font-extrabold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-yellow-400 animate-fadeInUp">
+      <motion.h2
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="text-4xl md:text-6xl font-extrabold mb-16 text-center text-white"
+      >
         What People Are Saying
-      </h2>
+      </motion.h2>
 
       {/* Review Cards */}
       <div className="flex flex-wrap justify-center gap-8">
         {reviews.map((review, index) => (
-          <div
+          <motion.div
             key={index}
-            className="bg-[#011423] p-8 rounded-2xl shadow-xl w-64 md:w-72 transform transition duration-500 hover:scale-105 animate-scaleUp"
-            style={{ animationDelay: `${index * 0.3}s` }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.2, duration: 0.6, ease: "easeOut" }}
+            whileHover={{ scale: 1.05, boxShadow: "0px 4px 20px rgba(255,255,255,0.2)" }}
+            className="bg-[#111111] p-8 rounded-2xl shadow-lg w-72 text-center"
           >
-            <p className="text-gray-200 mb-4 font-medium text-lg animate-fadeInUp">
+            <p className="text-gray-300 mb-4 font-medium text-lg">
               "{review.comment}"
             </p>
-            <p className="font-bold text-white text-xl animate-fadeInUp">
-              {review.name}
-            </p>
-            <p className="text-yellow-400 mt-2 text-lg animate-fadeInUp">
+            <p className="font-bold text-white text-xl">{review.name}</p>
+            <p className="text-yellow-400 mt-2 text-lg">
               {"★".repeat(review.rating) + "☆".repeat(5 - review.rating)}
             </p>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>
