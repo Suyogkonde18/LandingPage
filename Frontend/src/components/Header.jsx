@@ -1,5 +1,5 @@
 import React from "react";
-import logo from "../images/images.png"; // Replace with your logo path
+import logo from "../images/logo.jpg"; // Replace with your logo path
 
 const Header = () => {
   return (
